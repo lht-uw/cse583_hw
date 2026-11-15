@@ -51,13 +51,16 @@ print(rows_with_missing_data)
 # There is one row with missing data; 2016-03-13 02:00: there are missing values for both the West and East. 
 
 # Question 6:  
-# Plot hour of day (x axis) vs. total daily counts (y-axis)
-plt.plot(df_2016['Hour of the Day'], df_2016['West + East Bicycle Count'])
-plt.xlabel('Hours')
-plt.ylabel('Total')
-plt.title('Bicycle Counts By Hour')
-plt.show
+# Plot the average bicycle counts (West + East) by hour of the day for 2016
+hourly_averages = df_2016.groupby('Hour of the Day')['West + East Bicycle Count'].mean()
+fig, ax = plt.subplots(figsize = (10, 5))
+ax.plot(hourly_averages.index, hourly_averages.values)
+ax.set_xticks(range(0, 24))
+ax.set_xlabel('Hour of the Day')
+ax.set_ylabel('Average Total (West + East)')
+ax.set_title('Average Bicycle Counts By Hour (2016)')
 plt.savefig('counts_by_hour.png')
+plt.show()
 
 # Question 7: 
 # Calculate the mean for each hour of the day 
